@@ -71,6 +71,13 @@ Everything is GTSAM-free: MRPT Lie algebra only.
   sample untouched; a negative dt or a gap over 1 s restarts the filters like the first sample.
   Never substitute a default dt: at a high IMU rate that silently rescales the angular acceleration.
 
+- **ABI and versions**: shared libraries get the SOVERSION `MAJOR.MINOR` of `package.xml`, so a
+  patch release must keep the ABI. Changing the layout of a public type (data members added,
+  removed or reordered, virtual functions) or an exported signature needs a minor bump
+  (`catkin_prepare_release --bump minor`): otherwise packages built against the previous patch
+  release load the new library and silently corrupt memory (e.g. a struct grown by the library
+  overruns the caller's stack copy).
+
 ## Full on-manifold preintegration + gravity-in-map estimation (2026-07)
 
 Three additions, all GTSAM-free (MRPT Lie algebra only):
