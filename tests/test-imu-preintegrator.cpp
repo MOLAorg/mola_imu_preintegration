@@ -361,12 +361,17 @@ void test_covariance_matches_monte_carlo()
     const double sigmaG = 5e-3;
     const double sigmaA = 5e-2;
 
-    ImuIntegrationParams params;
-    params.cov_gyro.setDiagonal(sigmaG * sigmaG);
-    params.cov_acc.setDiagonal(sigmaA * sigmaA);
+    // Set in place, since copying the parameters trips a GCC false positive
+    // (-Wmaybe-uninitialized) on its empty std::optional members:
+    const auto setNoise = [&](ImuPreintegrator& p)
+    {
+        p.parameters.cov_gyro.setDiagonal(sigmaG * sigmaG);
+        p.parameters.cov_acc.setDiagonal(sigmaA * sigmaA);
+    };
 
     // Analytic propagation:
-    ImuPreintegrator pim(params);
+    ImuPreintegrator pim;
+    setNoise(pim);
     pim.reset_integration();
     integrate(pim, traj, t0, t1, dt);
     const auto& st = pim.current_state();
@@ -382,7 +387,8 @@ void test_covariance_matches_monte_carlo()
 
     for (int trial = 0; trial < N; trial++)
     {
-        ImuPreintegrator p(params);
+        ImuPreintegrator p;
+        setNoise(p);
         p.reset_integration();
 
         const int n = static_cast<int>(std::llround((t1 - t0) / dt));
