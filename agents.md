@@ -3,7 +3,7 @@
 Minimal key insights for working in this repo. Keep this file short and in sync with the code.
 
 ## What this package is
-A lightweight MOLA package (ROS 2, depends on MRPT 2.x) for IMU data manipulation, rough
+A lightweight MOLA package (ROS 2, depends on MRPT 3) for IMU data manipulation, rough
 calibration, gyro-based trajectory reconstruction for LiDAR deskew, and full on-manifold
 preintegration (ΔR/ΔV/ΔP, covariance, bias Jacobians) with a gravity-in-map estimator built on it.
 Everything is GTSAM-free: MRPT Lie algebra only.
