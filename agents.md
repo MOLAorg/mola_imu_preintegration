@@ -77,6 +77,7 @@ Everything is GTSAM-free: MRPT Lie algebra only.
   (`catkin_prepare_release --bump minor`): otherwise packages built against the previous patch
   release load the new library and silently corrupt memory (e.g. a struct grown by the library
   overruns the caller's stack copy).
+- **Compatibility gates:** when code is gated by a header check, feature macro or version test (`__has_include`, `*_HAS_*`, `MRPT_VERSION >= ...`) only so it builds against dependency versions already released in the active ROS 2 distros, add it to "Compatibility gates" below (gate, dependency, first version with it, date). About once a month, check whether every active (non-EOL) ROS 2 distro ships that version (`ros/rosdistro` `<distro>/distribution.yaml`, then the binary sync); once all do, delete the fallback code and the entry.
 
 ## Full on-manifold preintegration + gravity-in-map estimation (2026-07)
 
@@ -160,3 +161,7 @@ declaration; anonymous namespaces over `static`; avoid em dashes.
 ## Active improvement plan
 See `~/plans/800_imu.md` for the in-progress review (math gaps, missing `ImuTransformer` tests,
 covariance/Jacobian TODOs). Keep that doc's checkboxes updated as work lands.
+
+## Compatibility gates
+
+None.
