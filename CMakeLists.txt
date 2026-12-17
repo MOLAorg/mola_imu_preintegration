@@ -66,6 +66,9 @@ mola_add_library(
     Eigen3::Eigen
   CMAKE_DEPENDENCIES
     mola_common
+    mrpt_containers
+    mrpt_poses
+    mrpt_obs
 )
 
 # -----------------------
