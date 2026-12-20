@@ -2,6 +2,15 @@
 Changelog for package mola_imu_preintegration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Installed CMake config: find the MRPT packages the library links publicly (`#25 <https://github.com/MOLAorg/mola_imu_preintegration/issues/25>`_)
+* Respect BUILD_TESTING for the unit tests (`#24 <https://github.com/MOLAorg/mola_imu_preintegration/issues/24>`_)
+* Test: avoid a GCC -Wmaybe-uninitialized false positive
+* release.py: parse package.xml as XML; keep "<" in release notes
+* Docs: README and agents.md updates
+* Contributors: Jose Luis Blanco-Claraco
+
 3.1.0 (2026-11-15)
 ------------------
 * New ImuBiasTracker: per-IMU gyroscope and accelerometer bias tracking from standstills, motion hints and external measurements.
